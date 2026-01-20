@@ -11,10 +11,10 @@ public class BaseTest {
 
     @BeforeClass
     public static void setUp() {
-        // Настраиваем дефолтный парсер для JSON
+        // Настройка дефолтного парсера для JSON
         RestAssured.defaultParser = io.restassured.parsing.Parser.JSON;
 
-        // Создаем спецификацию запроса
+        // Создание спецификации запроса
         requestSpec = new RequestSpecBuilder()
                 .setBaseUri("https://stellarburgers.education-services.ru")
                 .setContentType(ContentType.JSON)
