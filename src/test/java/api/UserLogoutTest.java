@@ -21,7 +21,7 @@ public class UserLogoutTest {
 
     @Before
     public void setUpTest() {
-        // Создаем и регистрируем пользователя для тестов
+        // Создание и регистрация пользователя для тестов
         user = new User(
                 ApiClient.generateUniqueEmail(),
                 "password123",
@@ -40,7 +40,7 @@ public class UserLogoutTest {
 
     @After
     public void tearDown() {
-        // Удаляем пользователя
+        // Удаление пользователя
         if (accessToken != null && !accessToken.trim().isEmpty()) {
             Response deleteResponse = ApiClient.deleteUser(accessToken);
             if (deleteResponse != null) {
@@ -53,7 +53,7 @@ public class UserLogoutTest {
     @DisplayName("Выход пользователя из системы")
     @Description("Проверка успешного выхода пользователя из системы")
     public void testUserLogout() {
-        // Выходим из системы
+        // Выход из системы
         Response logoutResponse = given()
                 .contentType("application/json")
                 .body("{\"token\": \"" + refreshToken + "\"}")

@@ -63,6 +63,7 @@ public class UserRegistrationTest {
         System.out.println("Получен токен: " + (token != null ? token.substring(0, Math.min(20, token.length())) + "..." : "null"));
         assertNotNull("Access token должен быть получен", token);
 
+        // Добавление токена в список для удаления в tearDown()
         createdUserTokens.add(token);
     }
 
@@ -76,12 +77,12 @@ public class UserRegistrationTest {
                 "Test User"
         );
 
-        // Сначала создаем пользователя
+        // Создание пользователя
         Response firstResponse = ApiClient.registerUser(user);
         String token = firstResponse.path("accessToken");
         createdUserTokens.add(token);
 
-        // Пытаемся создать того же пользователя снова
+        // Попытка создать того же пользователя снова
         Response secondResponse = ApiClient.registerUser(user);
 
         secondResponse.then()

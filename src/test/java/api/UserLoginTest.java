@@ -13,15 +13,29 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.hamcrest.Matchers.*;
-import static org.junit.Assert.*;
+
 
 @DisplayName("Тесты API входа пользователя")
 public class UserLoginTest {
+    private User user;
     private List<String> createdUserTokens;
 
     @Before
     public void setUpTest() {
         createdUserTokens = new ArrayList<>();
+
+        // Создание пользователя для тестов
+        user = new User(
+                ApiClient.generateUniqueEmail(),
+                "password123",
+                "Test User"
+        );
+
+        // Регистрация пользователя
+        Response registerResponse = ApiClient.registerUser(user);
+        String token = registerResponse.path("accessToken");
+        createdUserTokens.add(token);
+        registerResponse.then().statusCode(200);
     }
 
     @After
@@ -43,18 +57,7 @@ public class UserLoginTest {
     @DisplayName("Вход под существующим пользователем")
     @Description("Проверка успешного входа с валидными учетными данными")
     public void testLoginWithValidCredentials() {
-        User user = new User(
-                ApiClient.generateUniqueEmail(),
-                "password123",
-                "Test User"
-        );
-
-        // Регистрируем пользователя
-        Response registerResponse = ApiClient.registerUser(user);
-        String token = registerResponse.path("accessToken");
-        createdUserTokens.add(token);
-
-        // Логинимся с теми же данными
+        // Логин с данными созданного пользователя
         Response loginResponse = ApiClient.loginUser(user);
 
         loginResponse.then()
@@ -87,17 +90,6 @@ public class UserLoginTest {
     @DisplayName("Вход с неверным паролем")
     @Description("Проверка ошибки при входе с неверным паролем")
     public void testLoginWithInvalidPassword() {
-        User user = new User(
-                ApiClient.generateUniqueEmail(),
-                "password123",
-                "Test User"
-        );
-
-        // Регистрируем пользователя
-        Response registerResponse = ApiClient.registerUser(user);
-        String token = registerResponse.path("accessToken");
-        createdUserTokens.add(token);
-
         // Пытаемся залогиниться с неверным паролем
         User userWithWrongPassword = new User(
                 user.getEmail(),

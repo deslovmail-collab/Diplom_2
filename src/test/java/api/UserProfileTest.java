@@ -48,7 +48,7 @@ public class UserProfileTest {
     @DisplayName("Получение данных пользователя с авторизацией")
     @Description("Проверка получения данных пользователя с валидным токеном авторизации")
     public void testGetUserWithAuth() {
-        // Получаем данные пользователя
+        // Получение данных пользователя
         Response userResponse = ApiClient.getUser(accessToken);
 
         userResponse.then()
@@ -74,7 +74,7 @@ public class UserProfileTest {
     @DisplayName("Обновление данных пользователя с авторизацией")
     @Description("Проверка успешного обновления данных пользователя с валидным токеном")
     public void testUpdateUserWithAuth() {
-        // Обновляем данные
+        // Обновление данных
         User updatedUser = new User();
         updatedUser.setEmail("updated_" + user.getEmail());
         updatedUser.setName("Updated Name");
